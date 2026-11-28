@@ -104,11 +104,27 @@ export function mountPresent(root, { room: given }) {
     });
     if (!got || !got.ok || !got.secret) {
       if (w) w.close();
-      toast(T(['افتح بوابة الشركة أول (الزر الأخضر)، وبعدها افتح جهاز البوابة', 'Open the company portal first (green button), then the gate']), 'bad');
+      toast(T(['افتح بوابة الشركة أول (الزر الأخضر) في نفس المتصفح، وبعدها افتح جهاز البوابة', 'Open the company portal first (green button) in this same browser, then the gate']), 'bad');
       return;
     }
     const url = `${base()}#/gate?room=${room}&pair=${got.secret}&ck=${got.ck}&demo=1`;
-    if (w) { w.opener = null; w.location.replace(url); } else window.open(url, '_blank', 'noopener');
+    if (w && !w.closed) {
+      try { w.opener = null; w.location.replace(url); return; } catch (e) { try { w.close(); } catch (e2) {} }
+    }
+    // المتصفح منع النافذة المنبثقة: بعد الانتظار ما نقدر نفتحها تلقائيًا، فنعرض رابط يضغطه المقدّم بنفسه
+    showGateLink(url);
+  }
+  function showGateLink(url) {
+    root.querySelector('[data-gatelink]')?.remove();
+    const box = document.createElement('p');
+    box.className = 'note warn';
+    box.dataset.gatelink = '';
+    const a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.className = 'btn primary sm';
+    a.textContent = T(['افتح جهاز البوابة من هنا', 'Open the gate kiosk here']);
+    a.addEventListener('click', () => setTimeout(() => box.remove(), 0)); // الرابط لمرة وحدة
+    box.append(T(['المتصفح منع فتح نافذة جديدة. اضغط الرابط: ', 'The browser blocked the new window. Click the link: ']), a);
+    root.querySelector('[data-a="gate"]')?.closest('.row')?.after(box);
   }
   /**
    * زر سيناريو: يُطلب من بوابة الشركة على نفس المتصفح فقط (محلي)، وهي تنفّذ وتبثّه موقّعًا
