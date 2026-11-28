@@ -1,0 +1,29 @@
+{
+  "name": "zero-pass",
+  "version": "2.5.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/dev.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:e2e": "python3 test/e2e/multi.py && python3 test/e2e/present.py && python3 test/e2e/shared_link.py && python3 test/e2e/lab_room.py && python3 test/e2e/cam.py && python3 test/e2e/auto.py && python3 test/e2e/stress.py && python3 test/e2e/attack.py",
+    "preview": "node scripts/build.mjs && node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.4"
+  },
+  "devDependencies": {
+    "@fontsource/alexandria": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/ibm-plex-sans": "5.3.0",
+    "@fontsource/ibm-plex-sans-arabic": "5.3.0",
+    "esbuild": "0.24.2",
+    "jsqr": "1.4.0",
+    "qrcode-generator": "2.0.4"
+  },
+  "description": "Zero Pass: visitor entry passes over a simulated Nafath, with a guard tablet, central decision, and encrypted names between devices (demo).",
+  "engines": {
+    "node": ">=20"
+  }
+}
