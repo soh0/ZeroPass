@@ -3,3 +3,19 @@ dist/
 .netlify/
 test-results/
 dist-preview/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs and archives
+*.log
+npm-debug.log*
+*.zip
